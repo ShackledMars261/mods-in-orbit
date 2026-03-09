@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "mods-in-orbit",
+  "productName": "Mods in Orbit",
   "version": "0.1.0",
-  "identifier": "com.mods-in-orbit.app",
+  "identifier": "com.ShackledMars261.Mods-in-Orbit",
   "build": {
     "beforeDevCommand": "yarn dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "ModsInOrbit",
+        "title": "Mods in Orbit",
         "decorations": true,
         "fullscreen": false,
         "transparent": false,
@@ -39,6 +39,18 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "resources": []
+    "resources": [],
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgwMzMwQTBCRUQ2RDQ3OTIKUldTU1IyM3RDd296Z1BtcHZtak9lWHRNQWdCM3VmZERRQXlabmJ0MmFnZ0NYZmdZRG1DUk9FWFkK",
+      "endpoints": [
+        "https://github.com/ShackledMars261/mods-in-orbit/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

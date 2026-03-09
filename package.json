@@ -1,7 +1,11 @@
 {
   "name": "mods-in-orbit",
   "version": "0.1.0",
-  "description": "",
+  "description": "A mod manager for MIO: Memories in Orbit",
+  "contributors": [
+    "ShackledMars261",
+    "southpawgeek/jowday"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite dev",
@@ -20,6 +24,7 @@
     "@tauri-apps/plugin-log": "~2",
     "@tauri-apps/plugin-opener": "~2",
     "@tauri-apps/plugin-store": "~2",
+    "@tauri-apps/plugin-updater": "~2",
     "bits-ui": "^2.16.2",
     "lucide-svelte": "^0.575.0",
     "semver": "^7.7.4"
