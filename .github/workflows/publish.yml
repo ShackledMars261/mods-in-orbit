@@ -1,4 +1,4 @@
-name: 'publish'
+name: 'Publish App'
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  publish-tauri:
+  publish-tauri-app:
     permissions:
       contents: write
     strategy:
@@ -19,16 +19,16 @@ jobs:
 
     runs-on: ${{ matrix.platform }}
     steps:
-      - name: checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: setup node
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: 'yarn'
 
-      - name: install Rust stable
+      - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
 
       - name: Rust cache
@@ -36,10 +36,10 @@ jobs:
         with:
           workspaces: './src-tauri -> target'
 
-      - name: install frontend dependencies
+      - name: Install frontend dependencies
         run: yarn install
 
-      - name: build and publish Tauri app
+      - name: Build and Publish app
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
