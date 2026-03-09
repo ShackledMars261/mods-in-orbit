@@ -5,7 +5,7 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
-use tauri::{AppHandle, Emitter, Listener};
+use tauri::{window, AppHandle, Emitter, Listener, Manager};
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_store::StoreExt;
 use tokio::runtime::Handle;
@@ -18,7 +18,7 @@ mod util;
 
 fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     log::info!(
-        "ModsInOrbit v{} running on {}",
+        "Mods in Orbit v{} running on {}",
         env!("CARGO_PKG_VERSION"),
         std::env::consts::OS,
     );
@@ -27,10 +27,14 @@ fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         log::error!("setup error: {:?}", err);
 
         app.dialog()
-            .message(format!("Failed to launch ModsInOrbit: {err:?}"))
+            .message(format!("Failed to launch Mods in Orbit: {err:?}"))
             .blocking_show();
 
         return Err(err.into());
+    }
+
+    if let Some(window) = app.get_webview_window("main") {
+        window.set_title(&format!("Mods in Orbit - v{}", env!("CARGO_PKG_VERSION")))?;
     }
 
     // let downloaded_mods_list = app.app_state().lock_downloaded_mods().clone();
@@ -70,6 +74,7 @@ fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_dialog::init())

@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-pub const APP_GUID: &str = "com.mods-in-orbit.app";
+pub const APP_GUID: &str = "com.ShackledMars261.Mods-in-Orbit";
 
 pub fn default_app_config_dir() -> PathBuf {
     app_dir("config", dirs_next::config_dir())
